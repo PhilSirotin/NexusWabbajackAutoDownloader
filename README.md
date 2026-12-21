@@ -1,147 +1,141 @@
-# Nexus Auto Clicker
+<div align="center">
 
-A small Python utility for automating one repetitive action in Wabbajack: it searches the screen for the supplied **slow download** button image and clicks it when it appears.
+# ⚡ Nexus Auto Clicker
 
-The script is unofficial and is not affiliated with Nexus Mods or Wabbajack. Keep the Wabbajack window visible while it runs.
+**A lightweight Wabbajack helper that finds and clicks the download button for you.**
 
-## What you need
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-555)
 
-- A Windows PC or Mac
-- Python 3.9 or newer
-- This repository's files, including `Autoloader/slow_download.png`
-- Internet access during setup to install the Python packages
+</div>
 
-## Windows setup
+---
 
-### 1. Install Python
+## ✨ What it does
+
+Nexus Auto Clicker checks your screen for either of the download-button images included in `Autoloader/`. When it finds a match, it clicks the button and continues checking.
+
+- 🖼️ Recognizes the light and dark button images
+- 🖱️ Clicks the center of a detected button
+- ⏹️ Press **Q** to stop
+- ⏱️ Waits three seconds on startup so you can switch to Wabbajack
+
+This is an unofficial helper and is not affiliated with Nexus Mods or Wabbajack. Keep the Wabbajack window visible while the script runs.
+
+## 📦 Install Python
+
+Python itself is required before installing the script's libraries.
+
+### Windows
 
 1. Download Python 3 from [python.org/downloads/windows](https://www.python.org/downloads/windows/).
-2. Run the installer.
-3. On the first installer screen, check **Add Python to PATH**, then select **Install Now**.
-4. Open PowerShell and verify the installation:
+2. Run the installer and **check “Add Python to PATH”** on the first screen.
+3. Click **Install Now**.
+4. Open PowerShell and check the installation:
 
    ```powershell
    py --version
    ```
 
-   If `py` is not recognized, reopen PowerShell. If it is still unavailable, rerun the Python installer and enable **Add Python to PATH**.
+### macOS
 
-### 2. Download the project
+1. Download the macOS installer from [python.org/downloads/macos](https://www.python.org/downloads/macos/).
+2. Open the downloaded `.pkg` file and complete the installation.
+3. Open Terminal and check the installation:
 
-Either download the repository as a ZIP from GitHub and extract it, or clone it with Git:
+   ```bash
+   python3 --version
+   ```
 
-```powershell
+## 🚀 Install and run
+
+First, get the project from GitHub: use **Code → Download ZIP** and extract it, or clone it with Git. If cloning, replace `<your-username>` with the repository owner's GitHub username:
+
+```bash
 git clone https://github.com/<your-username>/NexusAutoClicker.git
 cd NexusAutoClicker
 ```
 
-Replace `<your-username>` with the GitHub account or organization that owns the repository. If you downloaded a ZIP, open PowerShell in the extracted `NexusAutoClicker` folder instead.
+Open PowerShell (Windows) or Terminal (macOS) in the project folder.
 
-### 3. Install dependencies
+### Windows
 
-Run these commands in PowerShell from the project folder:
+Create and activate an isolated Python environment, then install **all required libraries**:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install pyautogui keyboard opencv-python
+python -m pip install pyautogui pynput opencv-python pillow
 ```
 
-If PowerShell blocks virtual-environment activation, run this once for the current PowerShell window, then activate again:
+If PowerShell refuses to activate the environment, allow activation for this window and retry:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Start the auto-clicker
+Start the program:
 
 ```powershell
 cd Autoloader
 python wabbajack_auto.py
 ```
 
-The script waits three seconds before searching, so you can switch to Wabbajack. **Hold `Q` to stop it.**
+### macOS
 
-## macOS setup
-
-### 1. Install Python
-
-1. Download the latest Python 3 installer for macOS from [python.org/downloads/macos](https://www.python.org/downloads/macos/).
-2. Open the downloaded `.pkg` file and follow the installer steps.
-3. Open Terminal and verify Python is available:
-
-   ```bash
-   python3 --version
-   ```
-
-### 2. Download the project
-
-Either download the repository as a ZIP from GitHub and extract it, or clone it with Git:
-
-```bash
-git clone https://github.com/<your-username>/NexusAutoClicker.git
-cd NexusAutoClicker
-```
-
-Replace `<your-username>` with the GitHub account or organization that owns the repository. If you downloaded a ZIP, use `cd` to enter the extracted `NexusAutoClicker` folder instead.
-
-### 3. Install dependencies
-
-Run these commands in Terminal from the project folder:
+Create and activate an isolated Python environment, then install **all required libraries**:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install pyautogui keyboard opencv-python
+python -m pip install pyautogui pynput opencv-python pillow
 ```
 
-### 4. Allow macOS permissions
-
-macOS may prevent apps from taking screenshots or controlling the mouse and keyboard until you grant permission:
-
-1. Open **System Settings → Privacy & Security → Accessibility** and allow the app you use to run the script (usually Terminal).
-2. Open **System Settings → Privacy & Security → Screen & System Audio Recording** (or **Screen Recording** on some macOS versions) and allow that same app.
-3. Quit and reopen Terminal after changing permissions.
-
-The exact settings names can vary between macOS versions. Only grant permissions you are comfortable with.
-
-### 5. Start the auto-clicker
+Start the program:
 
 ```bash
 cd Autoloader
 python wabbajack_auto.py
 ```
 
-The script waits three seconds before searching, so you can switch to Wabbajack. **Hold `Q` to stop it.**
+> **Already downloaded the project?** Skip the `git clone` commands and open your terminal in the extracted project folder before running the setup commands.
 
-## How it works
+## 🔐 macOS permissions
 
-The script repeatedly searches the screen for `slow_download.png`. When it finds a match, it clicks the center of that image and waits four seconds before searching again. When no match is found, it checks again after a short pause.
+macOS may require permission for screen capture and input control. If the script cannot see the screen or click:
 
-## Troubleshooting and settings
+1. Open **System Settings → Privacy & Security → Accessibility** and allow your terminal app (usually Terminal).
+2. In **Privacy & Security**, allow the terminal app under **Screen Recording** or **Screen & System Audio Recording**.
+3. Quit and reopen the terminal app.
 
-- **The button is not detected:** Make sure Wabbajack is visible and the button looks like `Autoloader/slow_download.png`. You can replace that image with a suitable screenshot, keeping the same filename.
-- **Wrong area is clicked:** Stop the script by holding `Q` and check that the reference image only shows the intended button.
-- **Adjust detection sensitivity:** In `Autoloader/wabbajack_auto.py`, change `confidence=0.8`. A lower value is more permissive and may cause false matches.
-- **Adjust the pause after clicking:** Change `time.sleep(4)` in `Autoloader/wabbajack_auto.py`.
-- **Permission or keyboard errors:** On macOS, check the permissions above. On Windows, try running the script from a regular PowerShell window and make sure the virtual environment is activated.
+Settings names can vary by macOS version. Grant only permissions you are comfortable with.
 
-## Safety
-
-This program controls your mouse and keyboard. Keep it visible and stop it if it behaves unexpectedly. PyAutoGUI's corner-of-screen fail-safe is enabled by default.
-
-## Project files
+## 🎛️ Files and configuration
 
 ```text
 Autoloader/
-├── slow_download.png      # Reference image used for screen matching
-└── wabbajack_auto.py      # Auto-clicker script
-README.md
+├── black-button-download.png   # Dark button reference
+├── white-button-download.png   # Light button reference
+└── wabbajack_auto.py           # Main script
 ```
 
-## License
+The script searches for both images with a match confidence of `0.8`. To tune detection or timing, edit `IMAGE_PATHS`, `confidence=0.8`, or the waits in `Autoloader/wabbajack_auto.py`.
 
-No license is currently specified. Unless the repository owner adds one, standard copyright rules apply.
+## 🛠️ Troubleshooting
+
+- **“No module named pynput” (or another module):** Activate `.venv` and run the full install command again: `python -m pip install pyautogui pynput opencv-python pillow`.
+- **The button is not detected:** Keep Wabbajack visible and make sure the displayed button matches one of the supplied PNG images.
+- **It clicks the wrong place:** Press **Q** to stop. Avoid using reference images that include similar buttons or extra surrounding UI.
+- **Permission errors on macOS:** Follow the permission steps above, then restart Terminal.
+- **Stop the script:** Press **Q**. You can also press **Ctrl+C** in the terminal.
+
+## ⚠️ Safety
+
+The script controls your mouse. Watch it while running and stop it if it behaves unexpectedly. PyAutoGUI's corner-of-screen fail-safe is enabled by default.
+
+## 📄 License
+
+No license is currently specified. Standard copyright rules apply unless the repository owner adds a license.
